@@ -3203,3 +3203,40 @@ summary.rss-row:hover .rss-toggle {
 .category-news-by-date button:hover {
     background-color: #0956c7;
 }
+
+
+/*Video*/
+.video-detail-top {
+    background: #003d78;
+}
+
+.video-author {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    font-family: Inter, serif;
+    color: #FFFFFF;
+}
+
+.video-time {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    font-family: Inter, serif;
+    color: #FFFFFF;
+    text-align: right;
+}
+
+.video-detail-title {
+    font-family: Merriweather, serif;
+    font-weight: 700;
+    font-size: 31px;
+    max-width: 832px;
+    line-height: 40px;
+    color: #FFFFFF;
+    text-align: start;
+}
+
+.video-social-icon {
+    color: white;
+}

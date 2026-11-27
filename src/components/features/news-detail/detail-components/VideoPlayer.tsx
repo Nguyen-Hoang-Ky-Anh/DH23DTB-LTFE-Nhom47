@@ -4,9 +4,7 @@ interface NewsVideoPlayerProps {
     video: NewsVideo;
 }
 
-export default function VideoPlayer({
-                                            video
-                                        }: NewsVideoPlayerProps) {
+export default function VideoPlayer({video}: NewsVideoPlayerProps) {
     if (video.format === "embed") {
         return (
             <iframe
@@ -24,8 +22,9 @@ export default function VideoPlayer({
         return (
             <video
                 src={video.src}
-                className="w-100"
+                className="w-100 border-0"
                 controls
+                style={{objectFit: "contain", maxHeight: 550, background: "black"}}
             />
         );
     }

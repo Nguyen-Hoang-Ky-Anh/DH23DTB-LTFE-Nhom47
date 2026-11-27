@@ -22,6 +22,7 @@ import RssPage from "../components/RssPage.tsx";
 import {findPodcastSection} from "../config/podcastConfig.ts";
 import TagPage from "../components/TagPage.tsx";
 import DiscoverNewsByDatePage from "../components/DiscoverNewsByDatePage.tsx";
+import VideoDetailPage from "../components/features/video-detail/VideoDetailPage.tsx";
 
 export const router = createBrowserRouter([
   {
@@ -104,6 +105,10 @@ export const router = createBrowserRouter([
       {
         path: "/video",
         element: <VideoPage />
+      },
+      {
+        path: "/video-detail/:video-detail?",
+        element: <VideoDetailPage />,
       },
       {
         path: "/e-paper/:category?",

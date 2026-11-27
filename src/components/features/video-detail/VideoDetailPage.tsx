@@ -1,0 +1,103 @@
+import {useEffect} from "react";
+import {useSearchParams, useNavigate, useLocation, Link} from "react-router-dom";
+import {useDispatch, useSelector} from "react-redux";
+import type {AppDispatch, RootState} from "../../../store/store.ts";
+import {fetchNewsDetail} from "../../../store/slice/newsDetailSlice.ts";
+import VideoPlayer from "../news-detail/detail-components/VideoPlayer.tsx";
+import {findChildrenSectionBySectionKey, findSectionByFeedName} from "../../../config/newsSectionConfig.ts";
+import NewsDetailRenderer from "../news-detail/NewsDetailRenderer.tsx";
+import CommentBlock from "../../ui/CommentBlock.tsx";
+
+export default function VideoDetailPage() {
+    const dispatch = useDispatch<AppDispatch>();
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    const [searchParams] = useSearchParams();
+    const url = searchParams.get("url");
+
+    const news = useSelector((state: RootState) =>
+        url ? state.newsDetail.feeds[url] : undefined
+    );
+
+    useEffect(() => {
+        if (url) {
+            dispatch(fetchNewsDetail(url));
+        }
+    }, [dispatch, url]);
+
+    useEffect(() => {
+        if (news?.layout === "detail") {
+            navigate(
+                location.pathname.replace(
+                    /^\/video-detail/,
+                    "/news-detail"
+                ) + location.search,
+                {replace: true}
+            );
+        }
+    }, [
+        news?.layout,
+        location.pathname,
+        location.search,
+        navigate
+    ]);
+
+    if (!news || news.layout !== "video") {
+        return null;
+    }
+
+    return (
+        <div className="video-detail-page">
+            <title>{news.detailTitle}</title>
+            <div className={'video-detail-top'}>
+                <div className={'container d-flex flex-column text-start text-white'}>
+                    <div className={'text-center my-2'}>
+                        {news.typeOfNews ? (
+                                news.typeOfNews.map(item => {
+                                        const section = findSectionByFeedName(item.feedName)
+                                            ?? findChildrenSectionBySectionKey(item.feedName);
+                                        if (section) {
+                                            return <Link to={section.href} className={'text-white'}>{item.title}</Link>
+                                        }
+                                        return <Link to={'/video'} className={'text-white'}>item.title</Link>
+                                    }
+                                )) :
+                            (<Link to={'/video'} className={'text-white'}>item.title</Link>)
+                        }
+                    </div>
+                    <div className={'main-video'}>
+                        {news.mainVideo && <VideoPlayer video={news.mainVideo}/>}
+                    </div>
+
+                    <div className={'mx-5 px-5 py-3 mb-3 d-flex flex-column gap-3 border-bottom'}>
+                        <p className={'video-detail-title'}>{news.detailTitle}</p>
+                        <div className={'d-flex flex-row justify-content-between align-item-center '}>
+                            <div className={'d-flex align-items-center'}>
+                                <p className={'video-author'}> {news.detailAuthor.map(author => author + " ")} </p>
+                                <p className={'video-time'}> {news.detailTime}</p>
+                            </div>
+
+                            <div className={'d-flex flex-start flex-row gap-2 align-items-center'}>
+                                <Link to={"_"} className={'video-social-icon'}><i
+                                    className="fa-solid fa-link"></i></Link>
+                                <Link to={"_"} className={'video-social-icon'}><i className="fa-brands fa-facebook"></i></Link>
+                                <Link to={"_"} className={'video-social-icon'}><i
+                                    className="fa-solid fa-comment"></i></Link>
+                                <Link to={"_"} className={'video-social-icon'}><i className="fa-solid fa-bookmark"></i></Link>
+                            </div>
+                        </div>
+
+                        <p>{news.detailSapo}</p>
+                    </div>
+                </div>
+            </div>
+            <div className={'container text-start my-4'}>
+                <div className={'px-5 mx-5 border-bottom pb-3'}>
+                    <NewsDetailRenderer content={news.detailContent}/>
+                    <CommentBlock/>
+                </div>
+            </div>
+        </div>
+    );
+}
