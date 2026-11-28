@@ -224,7 +224,7 @@ function parseDetailContent(
     return blocks;
 }
 
-export function parseNewsDetail(doc: Document): NewsStructure {
+export function parseDetailLayout(doc: Document): NewsStructure {
     const categoryNameAcList = doc.querySelectorAll(".detail-cate a");
 
     const category: typeOfNews[] = Array.from(categoryNameAcList).map(a => ({
@@ -253,6 +253,7 @@ export function parseNewsDetail(doc: Document): NewsStructure {
     };
     const threadId = doc.getElementById("box-thread-detail")?.getAttribute('data-id-dsk') ?? undefined;
     return {
+        layout: "detail",
         typeOfNews: category,
         detailTitle: doc.querySelector("h1")?.textContent?.trim() ?? "",
         detailSapo: doc.querySelector("h2")?.textContent?.trim() ?? "",
@@ -268,4 +269,52 @@ export function parseNewsDetail(doc: Document): NewsStructure {
         detailTab,
         threadId
     };
+}
+
+function parseMainVideo(doc: Document): NewsVideo | undefined {
+    const container = doc.querySelector("#video-in-chose");
+
+    if (!container) return undefined;
+
+    const elements = container.querySelectorAll(`video, iframe[title="SohaTV Player"], .VCSortableInPreviewMode[type=    "VideoStream"]`);
+
+    for (const element of elements) {
+        const video = parseVideo(element, 0);
+
+        if (video) {
+            return video;
+        }
+    }
+    return undefined;
+}
+
+export function parseVideoLayout(doc : Document): NewsStructure {
+    const mainVideo = parseMainVideo(doc);
+    const authors = Array.from(doc.querySelectorAll(".author-info p"))
+        .map(p => p.textContent?.trim() ?? "")
+        .filter(Boolean);
+
+    const typeOfNews = Array.from(doc.querySelectorAll('.video-cate a')).map(a => ({
+        title: a.textContent?.trim() ?? "",
+        feedName: a.getAttribute("href") ?? "",
+    }));
+
+    const mainContent = doc.querySelector('.detail-cmain');
+    return  {
+        typeOfNews,
+        layout: "video",
+        mainVideo: mainVideo,
+        detailTitle: doc.querySelector("h1")?.textContent?.trim() ?? "",
+        detailSapo: doc.querySelector("h2")?.textContent?.trim() ?? "",
+        detailAuthor: authors,
+        detailTime: doc.querySelector(".detail-time time")?.textContent?.trim() ?? "",
+        detailContent: mainContent? parseDetailContent(mainContent) : []
+    }
+}
+
+export function parseNewsDetail(doc: Document): NewsStructure {
+    if (doc.querySelector("header.header-video")) {
+        return parseVideoLayout(doc);
+    }
+    return parseDetailLayout(doc);
 }

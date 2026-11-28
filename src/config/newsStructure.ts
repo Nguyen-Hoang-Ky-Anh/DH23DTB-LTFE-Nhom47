@@ -103,15 +103,19 @@ export interface NewsVideo {
     src: string;
 }
 
+export type NewsLayout = "detail" | "video";
+
 export interface NewsStructure {
+    layout: NewsLayout;
+    mainVideo?: NewsVideo;
     typeOfNews?: typeOfNews[];
     detailTitle: string;
     detailSapo: string;
     detailAuthor: string[];
     detailTime: string;
     detailContent: NewsContent[];
-    relativeBox: RelativeBox;
-    detailTab: DetailTab;
+    relativeBox?: RelativeBox;
+    detailTab?: DetailTab;
     longform?: {cover?: LongformPhoto; blocks: LongformBlock[]};
     threadId?: string;
 }

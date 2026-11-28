@@ -2,7 +2,7 @@ import {useEffect} from "react";
 import {fetchNewsDetail} from "../store/slice/newsDetailSlice.ts";
 import {useDispatch, useSelector} from "react-redux";
 import type {AppDispatch, RootState} from "../store/store.ts";
-import {Link, useSearchParams} from "react-router-dom";
+import {Link, useLocation, useNavigate, useSearchParams} from "react-router-dom";
 import NewsContentSideBar from "./features/news-detail/detail-components/NewsContentSideBar.tsx";
 import {findChildrenSectionBySectionKey, findSectionByFeedName} from "../config/newsSectionConfig.ts";
 import NewsDetailRelated from "./features/news-detail/detail-components/NewsDetailRelated.tsx";
@@ -18,6 +18,8 @@ export default function NewsDetailPage() {
     const [searchParams] = useSearchParams();
     const {value, direction, increaseValue, decreaseValue, resetValue} = useUpdateParagraphSize();
     const url = searchParams.get("url");
+    const navigate = useNavigate();
+    const location = useLocation();
     const news = useSelector((state: RootState) =>
         url ? state.newsDetail.feeds[url] : undefined
     );
@@ -42,6 +44,18 @@ export default function NewsDetailPage() {
             dispatch(fetchNewsDetail(url)).unwrap().catch(error => console.log(error));
         }
     }, [dispatch, url]);
+
+    useEffect(() => {
+        if (news?.layout === "video") {
+            navigate(
+                location.pathname.replace(
+                    /^\/news-detail/,
+                    "/video-detail"
+                ) + location.search,
+                { replace: true }
+            );
+        }
+    }, [news?.layout, location.pathname, location.search, navigate]);
 
     if (!url) {
         return <p>Không tìm thấy URL bài báo.</p>;
@@ -144,7 +158,7 @@ export default function NewsDetailPage() {
                                         <NewsDetailHistory threadId={threadId}/>
                                     }
 
-                                    {news.relativeBox.relatedLinks[0] &&
+                                    {news.relativeBox?.relatedLinks[0] &&
                                         <NewsDetailRelated relativeBox={news.relativeBox}/>
                                     }
 
@@ -169,7 +183,7 @@ export default function NewsDetailPage() {
                                     <div className={'detail-tags d-flex flex-wrap gap-2 align-items-center ' +
                                         'border-bottom border-top py-3 my-2'}>
                                         <i className="fa-solid fa-tag detail-bottom-icon"></i>
-                                        {news.detailTab.tabLinks.map(tag => (
+                                        {news.detailTab?.tabLinks.map(tag => (
                                             <Link to={`/tag?url=${encodeURIComponent(tag.href)}`} title={tag.title}
                                                   className={'detail-tab-item'}
                                             >{tag.title}</Link>

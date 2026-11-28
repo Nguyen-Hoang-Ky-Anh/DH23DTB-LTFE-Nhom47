@@ -23,7 +23,7 @@ function renderText(content: TextContent, className?: string, style?: CSSPropert
     );
 }
 
-export default function NewsDetailRenderer({content, size}: { content: NewsContent[], size: number }) {
+export default function NewsDetailRenderer({content, size}: { content: NewsContent[], size?: number }) {
     const elements: ReactNode[] = [];
 
     for (let i = 0; i < content.length; i++) {
