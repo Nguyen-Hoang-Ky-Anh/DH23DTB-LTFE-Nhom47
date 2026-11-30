@@ -336,6 +336,23 @@ body * {
     line-height: 1.5;
 }
 
+.top-view-title {
+    font-family: 'Merriweather', serif;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--theme-text-primary);
+    border-bottom: 3px solid var(--theme-link);
+    width: fit-content;
+}
+
+.video-related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
 .fontsize-icon {
     display: inline-block;
 }

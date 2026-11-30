@@ -7,6 +7,7 @@ import VideoPlayer from "../news-detail/detail-components/VideoPlayer.tsx";
 import {findChildrenSectionBySectionKey, findSectionByFeedName} from "../../../config/newsSectionConfig.ts";
 import NewsDetailRenderer from "../news-detail/NewsDetailRenderer.tsx";
 import CommentBlock from "../../ui/CommentBlock.tsx";
+import VideoTopView from "./VideoTopView.tsx";
 
 export default function VideoDetailPage() {
     const dispatch = useDispatch<AppDispatch>();
@@ -70,7 +71,7 @@ export default function VideoDetailPage() {
                         {news.mainVideo && <VideoPlayer video={news.mainVideo}/>}
                     </div>
 
-                    <div className={'mx-5 px-5 py-3 mb-3 d-flex flex-column gap-3 border-bottom'}>
+                    <div className={'mx-5 px-5 py-3 mb-3 d-flex flex-column gap-3'}>
                         <p className={'video-detail-title'}>{news.detailTitle}</p>
                         <div className={'d-flex flex-row justify-content-between align-item-center '}>
                             <div className={'d-flex align-items-center'}>
@@ -90,6 +91,7 @@ export default function VideoDetailPage() {
 
                         <p>{news.detailSapo}</p>
                     </div>
+                    {news.videoRelated && <VideoTopView videoRelated={news.videoRelated}/>}
                 </div>
             </div>
             <div className={'container text-start my-4'}>

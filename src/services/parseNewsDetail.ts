@@ -1,6 +1,7 @@
 import type {
-    ContentWrap, DetailTab, NewsCallOutLink, NewsCallOutUl, NewsContent, NewsVideo, RelatedLink, RelativeBox,
-    TextContent, typeOfNews, VideoFormat,
+    ContentWrap, DetailTab,
+    NewsCallOutLink, NewsCallOutUl, NewsContent, NewsVideo, RelatedLink, RelativeBox,
+    TextContent, typeOfNews, VideoFormat, videoRelated,
 } from "../config/newsStructure.ts";
 import {convertToProxyURL} from "./rssService.ts";
 import type {NewsStructure, callOutVariant} from "../config/newsStructure";
@@ -190,8 +191,7 @@ function parseDetailContent(
                         caption
                     });
                 }
-            }
-            else if (element.matches("img")) {
+            } else if (element.matches("img")) {
                 blocks.push({
                         type: "image",
                         index,
@@ -251,6 +251,9 @@ export function parseDetailLayout(doc: Document): NewsStructure {
             href: a.href
         }))
     };
+
+    const configHidden = doc.querySelector('.configHidden');
+
     const threadId = doc.getElementById("box-thread-detail")?.getAttribute('data-id-dsk') ?? undefined;
     return {
         layout: "detail",
@@ -267,7 +270,8 @@ export function parseDetailLayout(doc: Document): NewsStructure {
             relatedLinks: []
         },
         detailTab,
-        threadId
+        threadId,
+        hiddenId: configHidden?.querySelector("input")?.getAttribute("value") ?? undefined,
     };
 }
 
@@ -288,7 +292,7 @@ function parseMainVideo(doc: Document): NewsVideo | undefined {
     return undefined;
 }
 
-export function parseVideoLayout(doc : Document): NewsStructure {
+export function parseVideoLayout(doc: Document): NewsStructure {
     const mainVideo = parseMainVideo(doc);
     const authors = Array.from(doc.querySelectorAll(".author-info p"))
         .map(p => p.textContent?.trim() ?? "")
@@ -299,8 +303,21 @@ export function parseVideoLayout(doc : Document): NewsStructure {
         feedName: a.getAttribute("href") ?? "",
     }));
 
+    const videoRelatedItems = doc.querySelector(".box-category-middle")?.querySelectorAll(".box-category-item");
+    let videoRelated: videoRelated[] = [];
+    if (videoRelatedItems) {
+        videoRelated = Array.from(videoRelatedItems).map(item => {
+            return {
+                img: item.querySelector(".box-category-avatar")?.getAttribute("src") ?? "",
+                itemTitle: item.querySelector(".box-category-title-text a")?.textContent ?? "",
+                link: item.querySelector(".box-category-title-text a")?.getAttribute("href") ?? "",
+                date: item.querySelector(".box-category-time")?.textContent ?? ""
+            }
+        })
+    }
+
     const mainContent = doc.querySelector('.detail-cmain');
-    return  {
+    return {
         typeOfNews,
         layout: "video",
         mainVideo: mainVideo,
@@ -308,7 +325,8 @@ export function parseVideoLayout(doc : Document): NewsStructure {
         detailSapo: doc.querySelector("h2")?.textContent?.trim() ?? "",
         detailAuthor: authors,
         detailTime: doc.querySelector(".detail-time time")?.textContent?.trim() ?? "",
-        detailContent: mainContent? parseDetailContent(mainContent) : []
+        detailContent: mainContent ? parseDetailContent(mainContent) : [],
+        videoRelated: videoRelated,
     }
 }
 

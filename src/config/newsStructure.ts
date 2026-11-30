@@ -105,6 +105,13 @@ export interface NewsVideo {
 
 export type NewsLayout = "detail" | "video";
 
+export interface videoRelated {
+    img: string;
+    itemTitle: string;
+    link: string;
+    date: string;
+}
+
 export interface NewsStructure {
     layout: NewsLayout;
     mainVideo?: NewsVideo;
@@ -118,4 +125,6 @@ export interface NewsStructure {
     detailTab?: DetailTab;
     longform?: {cover?: LongformPhoto; blocks: LongformBlock[]};
     threadId?: string;
+    hiddenId?: string;
+    videoRelated?: videoRelated[];
 }
