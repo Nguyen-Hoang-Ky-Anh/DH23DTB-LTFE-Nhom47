@@ -24,6 +24,9 @@
   --theme-text-secondary: #555;
   --theme-link: #0959ab;
   --theme-border: #e5e5e5;
+
+  /*Category Page*/
+  --theme-surface: #f8f8f8;
 }
 
 :root[data-theme="dark"] {
@@ -34,6 +37,9 @@
   --theme-text-secondary: #c3c7d1;
   --theme-link: #85bfff;
   --theme-border: #3b3e49;
+
+  /*Category Page*/
+  --theme-surface: #20222b;
 }
 
 #root {
@@ -54,7 +60,8 @@ body {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--sans);
   font-weight: 500;
   color: var(--theme-text-primary);
