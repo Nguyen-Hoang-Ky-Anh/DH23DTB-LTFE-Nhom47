@@ -546,7 +546,7 @@ body * {
 
 .list-inline-item.footer {
     font-size: 13px;
-    color: #4f4f4f;
+    color: var(--theme-text-secondary);
     line-height: 18px;
 }
 
@@ -614,7 +614,7 @@ body * {
 }
 
 .article-title-link {
-    color: inherit;
+    color: var(--theme-text-primary);
 }
 
 .article-title-link:hover {
@@ -1011,7 +1011,7 @@ a {
 
 .category-item:hover {
     cursor: pointer;
-    color: #454545;
+    color: var(--theme-link);
 }
 
 .category-icon {
@@ -1034,8 +1034,8 @@ a {
 }
 
 .category-mega-menu {
-    background-color: #fafafa;
-    border-bottom: 1px solid #e5e5e5;
+    background-color: var(--theme-bg);
+    border-bottom: 1px solid var(--theme-border);
     box-shadow: 0 8px 16px rgb(0 0 0 / 0.08);
 
     max-height: calc(100vh - 120px);
@@ -2156,9 +2156,9 @@ li:hover {
 
 .epaper-card {
     height: 100%;
-    border: 1px solid #e5e5e5;
+    border: 1px solid var(--theme-border);
     border-radius: 8px;
-    background: white;
+    background: var(--theme-bg);
     transition: 0.3s;
 }
 
@@ -2614,8 +2614,8 @@ li:hover {
     width: 100%;
     min-height: 420px;
     padding: 30px;
-    background-color: #fff;
-    border: 1px solid #e5e5e5;
+    background-color: var(--theme-bg);
+    border: 1px solid var(--theme-border);
     border-radius: 12px;
 
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -2652,10 +2652,10 @@ li:hover {
     gap: 10px;
     margin: 0 0 14px;
     padding: 8px 18px;
-    background: #fff;
-    border: 1px solid #e5e5e5;
+    background: var(--theme-bg);
+    border: 1px solid var(--theme-border);
     border-radius: 30px;
-    color: #454545;
+    color: var(--theme-text-primary);
     font-family: Inter, sans-serif;
     font-size: 16px;
     font-weight: 400;
@@ -2664,7 +2664,7 @@ li:hover {
 
 .podcast-featured-card .horizontal-card-title {
     margin: 0 0 14px;
-    color: #171717;
+    color: var(--theme-text-primary);
     font-family: Inter, sans-serif;
     font-size: 28px;
     font-weight: 700;
@@ -2674,7 +2674,7 @@ li:hover {
 
 .podcast-featured-card .horizontal-card-description {
     margin: 0 0 24px;
-    color: #454545;
+    color: var(--theme-text-secondary);
     font-family: Inter, sans-serif;
     font-size: 19px;
     font-weight: 400;
@@ -2724,7 +2724,7 @@ li:hover {
 }
 
 .podcast-featured-card .podcast-duration-text {
-    color: #999;
+    color: var(--theme-text-secondary);
     font-family: Inter, sans-serif;
     font-size: 15px;
     font-weight: 500;
@@ -2835,7 +2835,7 @@ li:hover {
 
 .podcast-banner-card {
     padding: 28px 32px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid var(--theme-border);
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(6px);
