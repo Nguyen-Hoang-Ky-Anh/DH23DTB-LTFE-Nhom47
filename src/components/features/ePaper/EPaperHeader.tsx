@@ -17,14 +17,14 @@ export default function EPaperHeader({onSearch}: EPaperHeaderProps) {
                 <div className="d-flex align-items-center gap-4">
                     <input type="text" id="e-paper-title"
                            placeholder="Nhập tiêu đề báo"
-                           style={{width: "225px", height: "42px", padding: "0 12px", fontSize: "16px", backgroundColor: "white", color: "black", border: "1px solid #d0d0d0", borderRadius: "10px", outline: "none"}}
+                           style={{width: "225px", height: "42px", padding: "0 12px", fontSize: "16px", backgroundColor: "var(--theme-bg)", color: "var(--theme-text-primary)", border: "1px solid var(--theme-border)", borderRadius: "10px", outline: "none"}}
                            onChange={(e) => setTitle(e.target.value)}
                            value={title}
                            onKeyDown={e => e.key === "Enter" && submit()}
                     />
                     <input type="date" id="date"
                            min="2026-05-14" max="2026-06-30"
-                           style={{width: "225px", height: "42px", padding: "0 12px", fontSize: "16px", backgroundColor: "white", color: "black", border: "1px solid #d0d0d0", borderRadius: "10px", outline: "none"}}
+                           style={{width: "225px", height: "42px", padding: "0 12px", fontSize: "16px", backgroundColor: "var(--theme-bg)", color: "var(--theme-text-primary)", border: "1px solid var(--theme-border)", borderRadius: "10px", outline: "none"}}
                            onChange={(e) => setDate(e.target.value)}
                            onClick={(e) => e.currentTarget.showPicker()}
                            value={date}/>
