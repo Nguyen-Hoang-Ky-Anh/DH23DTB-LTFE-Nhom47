@@ -7,7 +7,8 @@ import VideoPlayer from "../news-detail/detail-components/VideoPlayer.tsx";
 import {findChildrenSectionBySectionKey, findSectionByFeedName} from "../../../config/newsSectionConfig.ts";
 import NewsDetailRenderer from "../news-detail/NewsDetailRenderer.tsx";
 import CommentBlock from "../../ui/CommentBlock.tsx";
-import VideoTopView from "./VideoTopView.tsx";
+import VideoRelated from "./VideoRelated.tsx";
+import VideoSeeMore from "./VideoSeeMore.tsx";
 
 export default function VideoDetailPage() {
     const dispatch = useDispatch<AppDispatch>();
@@ -20,7 +21,6 @@ export default function VideoDetailPage() {
     const news = useSelector((state: RootState) =>
         url ? state.newsDetail.feeds[url] : undefined
     );
-
     useEffect(() => {
         if (url) {
             dispatch(fetchNewsDetail(url));
@@ -47,7 +47,7 @@ export default function VideoDetailPage() {
     if (!news || news.layout !== "video") {
         return null;
     }
-
+    console.log(news.hiddenId)
     return (
         <div className="video-detail-page">
             <title>{news.detailTitle}</title>
@@ -91,15 +91,16 @@ export default function VideoDetailPage() {
 
                         <p>{news.detailSapo}</p>
                     </div>
-                    {news.videoRelated && <VideoTopView videoRelated={news.videoRelated}/>}
+                    {news.videoRelated && <VideoRelated videoRelated={news.videoRelated}/>}
                 </div>
             </div>
             <div className={'container text-start my-4'}>
-                <div className={'px-5 mx-5 border-bottom pb-3'}>
+                <div className={'px-5 mx-5 pb-3'}>
                     <NewsDetailRenderer content={news.detailContent}/>
                     <CommentBlock/>
                 </div>
             </div>
+            {news.hiddenId && <VideoSeeMore hiddenId={news.hiddenId}/>}
         </div>
     );
 }

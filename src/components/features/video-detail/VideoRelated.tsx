@@ -5,7 +5,7 @@ export interface VideoRelatedProps {
     videoRelated: videoRelated[];
 }
 
-export default function VideoTopView({videoRelated}: VideoRelatedProps) {
+export default function VideoRelated({videoRelated}: VideoRelatedProps) {
     return (
         <div className={'border-top text-white mb-5'}>
             <div className={'my-3'}>

@@ -1,10 +1,11 @@
-export interface DetailTopView {
+export interface DetailVideo {
     img: string;
     itemTitle: string;
     link: string;
+    date?: string;
 }
 
-export default function parseDetailTopView(doc: Document,): DetailTopView[] {
+export default function parseDetailRelated(doc: Document,): DetailVideo[] {
     const items = doc.querySelector(".box-category-middle")?.querySelectorAll(".box-category-item");
 
     if (!items) {

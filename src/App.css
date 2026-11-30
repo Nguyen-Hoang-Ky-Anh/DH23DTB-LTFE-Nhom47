@@ -3277,3 +3277,18 @@ summary.rss-row:hover .rss-toggle {
 .video-social-icon {
     color: white;
 }
+
+/*Video see more*/
+.video-see-more-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+}
+
+.video-see-more-btn {
+    color: #454545;
+    font-family: Inter, serif;
+    font-size: 14px;
+    line-height: 1.5;
+    background-color: rgb(204 204 204 / 0.5) !important;
+}

@@ -1,10 +1,10 @@
 import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
 import type {RootState} from "../store.ts";
-import type {DetailTopView} from "../../services/parseDetailTopView.ts";
+import type {DetailVideo} from "../../services/parseDetailRelated.ts";
 import fetchDetailTopViews from "../../services/fetchDetailTopViews.ts";
 
 interface DetailTopViewState {
-    feeds: Record<string, DetailTopView[] | null>;
+    feeds: Record<string, DetailVideo[] | null>;
     state: Record<string, 'loading' | 'succeeded' | 'failed'>;
 }
 

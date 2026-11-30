@@ -1,5 +1,5 @@
 import {convertToProxyURL} from "./rssService.ts";
-import parseDetailTopView from "./parseDetailTopView.ts";
+import parseDetailRelated from "./parseDetailRelated.ts";
 
 export default async function fetchDetailTopViews(hiddenId: string) {
     const url = new URL (`https://tuoitre.vn/nld/detail-most-view-${hiddenId}.htm`);
@@ -12,5 +12,5 @@ export default async function fetchDetailTopViews(hiddenId: string) {
 
     const text =  await response.text();
     const doc = new DOMParser().parseFromString(text, "text/html");
-    return parseDetailTopView(doc);
+    return parseDetailRelated(doc);
 }

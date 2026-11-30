@@ -315,7 +315,7 @@ export function parseVideoLayout(doc: Document): NewsStructure {
             }
         })
     }
-
+    const configHidden = doc.querySelector('.configHidden');
     const mainContent = doc.querySelector('.detail-cmain');
     return {
         typeOfNews,
@@ -327,6 +327,7 @@ export function parseVideoLayout(doc: Document): NewsStructure {
         detailTime: doc.querySelector(".detail-time time")?.textContent?.trim() ?? "",
         detailContent: mainContent ? parseDetailContent(mainContent) : [],
         videoRelated: videoRelated,
+        hiddenId: configHidden?.querySelector("input")?.getAttribute("value") ?? undefined,
     }
 }
 
