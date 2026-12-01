@@ -59,7 +59,7 @@ export default function VideoFirstHalf() {
                                    style={{
                                        fontWeight: 600,
                                        lineHeight: "20px",
-                                       color: "#727272"
+                                       color: "var(--theme-text-secondary)"
                                    }}
                                 >Đỗ thông - Quốc thắng -
                                     <span style={{
@@ -91,12 +91,13 @@ export default function VideoFirstHalf() {
                             <p className={'description'}
                                style={{
                                    fontSize: 16,
-                                   fontWeight: 600
+                                   fontWeight: 600,
+                                   color: "var(--theme-text-secondary)"
                                }}>
                                 VIDEO TIẾP THEO</p>
                             <div className={'pt-3 px-3 mt-2'}
                                  style={{
-                                     background: "#f5f6f8"
+                                     background: "var(--theme-next-video-section-background)"
                                  }}
                             >
                                 <HorizontalCard image={news[1].image} title={news[1].title} link={news[1].link} borderBottom={false}/>

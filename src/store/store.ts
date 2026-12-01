@@ -9,6 +9,8 @@ import worldCupReducer from "./slice/worldCupSlice";
 import newsDetailReducer from "./slice/newsDetailSlice.ts";
 import themeReducer from "./slice/themeSlice.ts";
 import detailHistoryReducer from "./slice/detailHistorySlice.ts";
+import detailTopViewReducer from "./slice/detailTopViewSlice.ts"
+import videoSeeMoreReducer from "./slice/videoSeeMoreSlice.ts"
 
 export const store = configureStore({
     reducer : {
@@ -22,6 +24,8 @@ export const store = configureStore({
         newsDetail: newsDetailReducer,
         theme: themeReducer,
         detailHistory: detailHistoryReducer,
+        detailTopView: detailTopViewReducer,
+        videoSeeMore: videoSeeMoreReducer,
     }
 });
 

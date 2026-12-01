@@ -6,7 +6,7 @@ import {useDispatch, useSelector} from "react-redux";
 import type {AppDispatch, RootState} from "../../../store/store.ts";
 import {useEffect, useState} from "react";
 import {fetchNews} from "../../../store/slice/newsSlice.ts";
-import NewsSectionContent from "../news/NewsSectionContent.tsx";
+import NewsSectionContent from "../news-section/NewsSectionContent.tsx";
 import HomeHorizontalCard from "../home-content/HomeHorizontalCard.tsx";
 import SideGroupCard from "./SideGroupCard.tsx";
 import WorldCupScores from "../world-cup/WorldCupScores.tsx";

@@ -11,6 +11,7 @@ import NewsDetailRenderer from "./features/news-detail/NewsDetailRenderer.tsx";
 import useUpdateParagraphSize from "../services/fetchNewsDetails.ts";
 import NewsSameCategory from "./ui/NewsSameCategory.tsx";
 import NewsDetailHistory from "./features/news-detail/detail-components/NewsDetailHistory.tsx";
+import DetailTopView from "./features/news-detail/detail-components/DetailTopView.tsx";
 
 export default function NewsDetailPage() {
     const dispatch = useDispatch<AppDispatch>();
@@ -38,7 +39,7 @@ export default function NewsDetailPage() {
     }
 
     const threadId = news?.threadId;
-
+    const hiddenId = news?.hiddenId;
     useEffect(() => {
         if (url) {
             dispatch(fetchNewsDetail(url)).unwrap().catch(error => console.log(error));
@@ -52,7 +53,7 @@ export default function NewsDetailPage() {
                     /^\/news-detail/,
                     "/" + layout + "-detail"
                 ) + location.search,
-                { replace: true }
+                {replace: true}
             );
         }
     }, [layout, location.pathname, location.search, navigate]);
@@ -196,7 +197,9 @@ export default function NewsDetailPage() {
                             </div>
 
                             {/*Tin đọc nhiều*/}
-                            <div className={'col-3'}></div>
+                            <div className={'col-3'}>
+                                {hiddenId && <DetailTopView hiddenId={hiddenId}/>}
+                            </div>
                         </div>
                     </div>
                 </div>

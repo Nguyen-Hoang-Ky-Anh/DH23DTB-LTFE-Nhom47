@@ -22,7 +22,8 @@ export default function CommentBlock() {
                         style={{
                             fontSize: 14,
                             fontWeight: 600,
-                            lineHeight: "20px"
+                            lineHeight: "20px",
+                            color: "var(--theme-text-white)",
                         }}>
                     Gửi bình luận
                 </button>
