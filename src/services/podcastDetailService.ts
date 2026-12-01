@@ -55,3 +55,14 @@ function parsePodcastList(doc: Document, articlePath?: string) {
             }];
         });
 }
+
+export async function fetchPodcastsByDate(slug: string, date: string, signal: AbortSignal) {
+    if (!/^[a-z\d-]+$/.test(slug) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        throw new Error("Invalid podcast date or category");
+    }
+    const day = date.split("-").reverse().join("-");
+    const response = await fetch("/nld/podcast/" + slug + "/" + day + ".htm", {signal});
+    if (!response.ok) throw new Error("Podcast date HTTP " + response.status);
+    const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+    return parsePodcastList(doc);
+}

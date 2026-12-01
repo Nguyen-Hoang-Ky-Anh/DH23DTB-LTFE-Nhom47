@@ -1,3 +1,5 @@
+import {useState, type ReactNode} from "react";
+import {Link} from "react-router-dom";
 import PodcastCard from "./PodcastCard";
 
 interface PodcastItem {
@@ -5,7 +7,8 @@ interface PodcastItem {
     title: string;
     image: string;
     link: string;
-    description: string;
+    description?: string;
+    duration?: string;
 }
 
 type PodcastLayout = "grid" | "featured";
@@ -17,9 +20,12 @@ interface PodcastSectionProps {
     hasSubContent?: boolean;
     subContentTitle?: string;
     rows?: number;
+    initialCount?: number;
+    categoryHref?: string;
     showMore?: boolean;
     moreLink?: string;
     hideHeader?: boolean;
+    headerAction?: ReactNode;
 }
 
 const menu = [
@@ -41,13 +47,18 @@ export default function PodcastSection({
                                            hasSubContent = true,
                                            subContentTitle,
                                            rows = 1,
+                                           initialCount,
+                                           categoryHref,
                                            showMore = true,
                                            moreLink,
                                            hideHeader = false,
+                                           headerAction,
                                        }: PodcastSectionProps) {
 
+    const [visibleCount, setVisibleCount] = useState(initialCount ?? (layout === "grid" ? 8 : 1 + rows * 3));
     const featuredPodcast = podcasts[0];
-    const subPodcasts = podcasts.slice(1, 1 + rows * 3);
+    const subPodcasts = podcasts.slice(1, visibleCount);
+    const hasMore = (layout === "grid" || hasSubContent) && visibleCount < podcasts.length;
 
     const currentMenu = menu.find(
         (item) => item.slug === title
@@ -58,11 +69,12 @@ export default function PodcastSection({
 
             {!hideHeader && (
                 <div className="podcast-section-header">
-                    <i className={`fa-solid ${currentMenu?.icon ?? "fa-podcast"}`} style={{fontSize: "26px"}}></i>
+                    {!headerAction && <i className={`fa-solid ${currentMenu?.icon ?? "fa-podcast"}`} style={{fontSize: "26px"}}></i>}
 
-                    <h2 style={{color: "#147ADE", fontSize: "26px"}}>
+                    <h2>
                         {title}
                     </h2>
+                    {headerAction}
                 </div>
             )}
 
@@ -74,25 +86,23 @@ export default function PodcastSection({
                         link={featuredPodcast.link}
                         description={featuredPodcast.description}
                         category={title}
+                        categoryHref={categoryHref}
                         style="horizontal"
                     />
                 </div>
             )}
 
             {layout === "grid" && (
-                <div className="container-fluid p-0">
-                    <div className="row g-3 m-0">
-                        {podcasts.slice(0, 8).map((podcast) => (
-                            <div key={podcast.guid} className="col-4">
-                                <PodcastCard
-                                    title={podcast.title}
-                                    image={podcast.image}
-                                    link={podcast.link}
-                                    style="vertical"
-                                />
-                            </div>
-                        ))}
-                    </div>
+                <div className="podcast-section-grid">
+                    {podcasts.slice(0, visibleCount).map((podcast) => (
+                        <PodcastCard
+                            key={podcast.guid}
+                            title={podcast.title}
+                            image={podcast.image}
+                            link={podcast.link}
+                            duration={podcast.duration}
+                        />
+                    ))}
                 </div>
             )}
 
@@ -119,12 +129,15 @@ export default function PodcastSection({
                 </div>
             )}
 
-            {showMore && moreLink && (
+            {showMore && (moreLink || hasMore) && (
                 <div className="podcast-section-footer">
-                    <a href={moreLink}>
-                        Xem thêm
-                        <i className="fa-solid fa-angle-right"></i>
-                    </a>
+                    {moreLink ? (
+                        <Link to={moreLink}>Xem thêm <i className="fa-solid fa-angle-right"/></Link>
+                    ) : (
+                        <button type="button" onClick={() => setVisibleCount(visibleCount + (initialCount ?? 9))}>
+                            Xem thêm <i className="fa-solid fa-angle-right"/>
+                        </button>
+                    )}
                 </div>
             )}
 

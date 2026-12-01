@@ -40,6 +40,7 @@ export default function NewsSameCategory({section}: NewsSameCategoryProps) {
             <div className={'d-flex justify-content-between'}>
                 <p className={'same-category-title-type-1'}>TIN MỚI CÙNG CHUYÊN MỤC</p>
                 <div className={'category-news-by-date'}>
+                    <span style={{fontSize: 14}}>Xem theo ngày</span>
                     <input type="date" onChange={(e) => setSelectedDate(e.target.value)} />
                     <button
                         type="button"
