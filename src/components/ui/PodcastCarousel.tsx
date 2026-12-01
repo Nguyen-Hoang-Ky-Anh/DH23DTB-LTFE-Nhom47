@@ -2,19 +2,14 @@ import {useEffect, useMemo, useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
 import type {AppDispatch, RootState} from "../../store/store.ts";
 import {fetchNews} from "../../store/slice/newsSlice.ts";
-import type {FeedName} from "../../services/rssConfig.ts";
+import type {PodcastSectionConfig} from "../../config/podcastConfig.ts";
 import DragCarousel from "./DragCarousel.tsx";
 import {fetchPodcastDuration} from "../../services/podcastService.ts";
 import {Link} from "react-router-dom";
 import {newsDetailHref} from "../../utils/newsDetailURL.ts";
 
-interface PodcastSection {
-    title: string;
-    feed: FeedName;
-}
-
 interface PodcastCarouselProps {
-    sections: PodcastSection[];
+    sections: PodcastSectionConfig[];
 }
 
 export default function PodcastCarousel({sections}: PodcastCarouselProps) {
@@ -34,7 +29,7 @@ export default function PodcastCarousel({sections}: PodcastCarouselProps) {
     const carouselItems = useMemo(() => {
         return sections.flatMap( (section) => {
             const newsItem = feeds[section.feed]?.[0]
-            return newsItem ? [{title: section.title, feed: section.feed, newsItem}] : []
+            return newsItem && section.slug ? [{...section, slug: section.slug, newsItem}] : []
         })
     },[sections, feeds])
 
@@ -70,10 +65,10 @@ export default function PodcastCarousel({sections}: PodcastCarouselProps) {
                     <div className="podcast-content">
                         <div className="podcast-info text-start">
                             <div className="podcast-text">
-                                <span className="podcast-category">
+                                <Link className="podcast-category" to={"/podcast/" + item.slug}>
                                     {item.title}
                                     <i className="fa-solid fa-angle-right"></i>
-                                </span>
+                                </Link>
                                 <h2>
                                     <Link to={newsDetailHref(item.newsItem.link)}>{item.newsItem.title}</Link>
                                 </h2>

@@ -3,18 +3,20 @@ import {PODCAST_SECTIONS, type PodcastSectionConfig} from "../../../config/podca
 import PodcastSection from "./PodcastSection.tsx";
 import type {AppDispatch, RootState} from "../../../store/store.ts";
 import {useDispatch, useSelector} from "react-redux";
-import {useEffect, useState} from "react";
+import {useEffect} from "react";
 import {fetchNews} from "../../../store/slice/newsSlice.ts";
 import PodcastBanner from "./PodcastBanner.tsx";
 
+const podcastCategories = PODCAST_SECTIONS.filter(section => section.slug);
+
 interface PodcastContentProps {
-    section?: PodcastSectionConfig
+    section?: PodcastSectionConfig;
+    episodeCategory?: string | null;
 }
 
-export default function PodcastContent({section}: PodcastContentProps) {
+export default function PodcastContent({section, episodeCategory}: PodcastContentProps) {
     const dispatch = useDispatch<AppDispatch>();
-    const ROWS_STEP = 3;
-    const [rows, setRows] = useState(ROWS_STEP);
+    const inDetail = episodeCategory !== undefined;
 
     const feeds = useSelector(
         (state: RootState) => state.news.feeds
@@ -22,12 +24,16 @@ export default function PodcastContent({section}: PodcastContentProps) {
 
     useEffect(() => {
         if (section) dispatch(fetchNews(section.feed));
-    }, [dispatch, section]);
+        if (episodeCategory !== undefined) {
+            podcastCategories.forEach(category => {
+                if (category.slug !== episodeCategory) dispatch(fetchNews(category.feed));
+            });
+        }
+    }, [dispatch, section, episodeCategory]);
 
 
     if (section) {
         const podcasts = feeds[section.feed] ?? [];
-        const hasMore = podcasts.length > 1 + rows * 3;
 
         return (
             <>
@@ -35,50 +41,46 @@ export default function PodcastContent({section}: PodcastContentProps) {
                 <div className="container mt-4">
                     <div className="mx-5">
                         <PodcastSection
+                            key={section.slug}
                             title={section.title}
                             podcasts={podcasts}
                             layout={section.layout}
                             hasSubContent={section.hasSubContent}
                             subContentTitle={section.subContentTitle}
-                            rows={rows}
-                            showMore={false}
-                            hideHeader={true}
+                            categoryHref={"/podcast/" + section.slug}
+                            rows={3}
+                            hideHeader
                         />
-                        {hasMore && (
-                            <div className="text-center mb-4">
-                                <button
-                                    type="button"
-                                    className="btn btn-outline-primary"
-                                    onClick={() => setRows(rows + ROWS_STEP)}
-                                >
-                                    Xem thêm
-                                </button>
-                            </div>
-                        )}
                     </div>
                 </div>
             </>
         );
     }
 
+    const sections = inDetail ? podcastCategories.filter(category => category.slug !== episodeCategory) : PODCAST_SECTIONS;
+
     return (
         <>
-            <PodcastCarousel sections={PODCAST_SECTIONS} />
-            <div className="container mt-4">
-                <div className="mx-5">
-                    {PODCAST_SECTIONS.map((s) => (
-                        <PodcastSection
-                            key={s.slug ?? s.title}
-                            title={s.title}
-                            podcasts={feeds[s.feed] ?? []}
-                            layout={s.layout}
-                            hasSubContent={s.hasSubContent}
-                            subContentTitle={s.subContentTitle}
-                            rows={s.rows}
-                            showMore={s.showMore}
-                            moreLink={s.moreLink}
-                        />
-                    ))}
+            {!inDetail && <PodcastCarousel sections={podcastCategories}/>}
+            <div className={inDetail ? "mt-4" : "container mt-4"}>
+                <div className={inDetail ? undefined : "mx-5"}>
+                    {sections.map(s => {
+                        const href = s.slug ? "/podcast/" + s.slug : undefined;
+                        return (
+                            <PodcastSection
+                                key={s.slug ?? s.title}
+                                title={s.title}
+                                podcasts={feeds[s.feed] ?? []}
+                                layout={s.layout}
+                                hasSubContent={s.hasSubContent}
+                                subContentTitle={s.subContentTitle}
+                                rows={s.rows}
+                                showMore={s.showMore}
+                                categoryHref={href}
+                                moreLink={s.moreLink ?? href}
+                            />
+                        );
+                    })}
                 </div>
             </div>
         </>

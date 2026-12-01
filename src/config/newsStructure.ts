@@ -103,7 +103,7 @@ export interface NewsVideo {
     src: string;
 }
 
-export type NewsLayout = "detail" | "video";
+export type NewsLayout = "detail" | "video" | "longform" | "podcast";
 
 export interface videoRelated {
     img: string;
@@ -124,6 +124,13 @@ export interface NewsStructure {
     relativeBox?: RelativeBox;
     detailTab?: DetailTab;
     longform?: {cover?: LongformPhoto; blocks: LongformBlock[]};
+    podcast?: {
+        image?: string;
+        category?: string;
+        categorySlug?: string;
+        audio?: string;
+        related: {path: string; title: string; image?: string; duration?: string}[];
+    };
     threadId?: string;
     hiddenId?: string;
     videoRelated?: videoRelated[];

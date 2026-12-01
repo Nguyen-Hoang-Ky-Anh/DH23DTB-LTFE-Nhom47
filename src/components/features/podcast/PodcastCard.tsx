@@ -10,9 +10,11 @@ interface PodcastCardProps {
     description?: string;
     style?: "vertical" | "horizontal";
     category?: string;
+    categoryHref?: string;
+    duration?: string;
 }
 
-export default function PodcastCard({ title, image, link, description, style = "vertical", category}: PodcastCardProps) {
+export default function PodcastCard({title, image, link, description, style = "vertical", category, categoryHref, duration: knownDuration}: PodcastCardProps) {
     const [duration, setDuration] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
 
@@ -23,8 +25,6 @@ export default function PodcastCard({ title, image, link, description, style = "
 
                 const result = await fetchPodcastDuration(link);
 
-                console.log("Podcast duration:", result);
-
                 setDuration(result);
             } catch (error) {
                 console.error("Fetch duration failed:", error);
@@ -33,16 +33,22 @@ export default function PodcastCard({ title, image, link, description, style = "
             }
         }
 
-        if (link) {
+        if (link && !knownDuration) {
             fetchDuration();
         }
-    }, [link]);
+    }, [link, knownDuration]);
+
+    const time = knownDuration || duration;
 
     if (style === "vertical") {
         return (
-            <div className="card shadow mb-4" style={{width:'18rem', fontFamily: "Inter"}}>
+            <div className="card shadow h-100">
                 <Link to={newsDetailHref(link)}>
-                   <img className="card-img" src={image} alt={title}/>
+                    <img className="card-img" src={image} alt={title} loading="lazy"
+                         onError={event => {
+                             const img = event.currentTarget;
+                             if (img.getAttribute("src") !== "/news-placeholder.svg") img.src = "/news-placeholder.svg";
+                         }}/>
                 </Link>
                 <div className="card-body">
                     <p className="card-title text-start" style={{fontWeight: "bold"}}>
@@ -58,9 +64,7 @@ export default function PodcastCard({ title, image, link, description, style = "
                         <span className="podcast-duration-text">
                             {loading
                                 ? "Đang lấy thời lượng..."
-                                : duration !== null
-                                    ? duration
-                                    : "Chưa có thời lượng"}
+                                : time || "Chưa có thời lượng"}
                         </span>
                     </div>
                 </div>
@@ -72,10 +76,11 @@ export default function PodcastCard({ title, image, link, description, style = "
         <div className="podcast-featured-card">
             <Link to={newsDetailHref(link)}><img className="horizontal-card-image" src={image} alt={title}/></Link>
             <div className="horizontal-card-content">
-                <span className="podcast-category">
-                    {category}
-                    <i className="fa-solid fa-angle-right"></i>
-                </span>
+                {categoryHref ? (
+                    <Link to={categoryHref} className="podcast-category">
+                        {category} <i className="fa-solid fa-angle-right"/>
+                    </Link>
+                ) : category && <span className="podcast-category">{category}</span>}
                 <h3 className="horizontal-card-title">
                     <Link to={newsDetailHref(link)}>{title}</Link>
                 </h3>
@@ -90,9 +95,7 @@ export default function PodcastCard({ title, image, link, description, style = "
                     <span className="podcast-duration-text">
                             {loading
                                 ? "Đang lấy thời lượng..."
-                                : duration !== null
-                                    ? duration
-                                    : "Chưa có thời lượng"}
+                                : time || "Chưa có thời lượng"}
                     </span>
                 </div>
             </div>

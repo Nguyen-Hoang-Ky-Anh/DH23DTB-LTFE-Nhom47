@@ -23,6 +23,8 @@ import {findPodcastSection} from "../config/podcastConfig.ts";
 import TagPage from "../components/TagPage.tsx";
 import DiscoverNewsByDatePage from "../components/DiscoverNewsByDatePage.tsx";
 import VideoDetailPage from "../components/features/video-detail/VideoDetailPage.tsx";
+import LongformDetailPage from "../components/features/news-detail/LongformDetailPage.tsx";
+import PodcastDetailPage from "../components/features/podcast/PodcastDetailPage.tsx";
 
 export const router = createBrowserRouter([
   {
@@ -109,6 +111,14 @@ export const router = createBrowserRouter([
       {
         path: "/video-detail/:video-detail?",
         element: <VideoDetailPage />,
+      },
+      {
+        path: "/longform-detail/:detail?",
+        element: <LongformDetailPage />,
+      },
+      {
+        path: "/podcast-detail/:detail?",
+        element: <PodcastDetailPage />,
       },
       {
         path: "/e-paper/:category?",

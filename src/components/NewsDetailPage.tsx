@@ -8,7 +8,6 @@ import {findChildrenSectionBySectionKey, findSectionByFeedName} from "../config/
 import NewsDetailRelated from "./features/news-detail/detail-components/NewsDetailRelated.tsx";
 import CommentBlock from "./ui/CommentBlock.tsx";
 import NewsDetailRenderer from "./features/news-detail/NewsDetailRenderer.tsx";
-import LongformArticle from "./features/news-detail/LongformArticle.tsx";
 import useUpdateParagraphSize from "../services/fetchNewsDetails.ts";
 import NewsSameCategory from "./ui/NewsSameCategory.tsx";
 import NewsDetailHistory from "./features/news-detail/detail-components/NewsDetailHistory.tsx";
@@ -29,6 +28,7 @@ export default function NewsDetailPage() {
         url ? state.newsDetail.state[url] : undefined
     );
 
+    const layout = news?.layout;
     const categories = news?.typeOfNews ?? [];
     let section;
     for (let i = categories.length - 1; i >= 0; i--) {
@@ -47,16 +47,16 @@ export default function NewsDetailPage() {
     }, [dispatch, url]);
 
     useEffect(() => {
-        if (news?.layout === "video") {
+        if (layout && layout !== "detail") {
             navigate(
                 location.pathname.replace(
                     /^\/news-detail/,
-                    "/video-detail"
+                    "/" + layout + "-detail"
                 ) + location.search,
                 {replace: true}
             );
         }
-    }, [news?.layout, location.pathname, location.search, navigate]);
+    }, [layout, location.pathname, location.search, navigate]);
 
     if (!url) {
         return <p>Không tìm thấy URL bài báo.</p>;
@@ -73,7 +73,7 @@ export default function NewsDetailPage() {
     if (!news) {
         return <p>Không tìm thấy bài báo.</p>;
     }
-    if (news.longform) return <LongformArticle title={news.detailTitle} article={news.longform}/>;
+
     return (
         <div className={'container mb-3'}>
             <div className={'mt-3 mb-3 border-bottom pb-5'}>

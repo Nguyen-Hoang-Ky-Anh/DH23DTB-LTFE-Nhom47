@@ -78,6 +78,7 @@ export const PODCAST_SECTIONS: PodcastSectionConfig[] = [
         rows: 1,
     },
     {
+        slug: "sang-tac-ca-khuc-dat-nuoc-tron-niem-vui",
         title: "Sáng tác ca khúc Đất nước trọn niềm vui",
         feed: children.sangTacCaKhucDatNuocTronNiemVui.feed,
         layout: "featured",

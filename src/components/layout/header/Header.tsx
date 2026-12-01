@@ -4,6 +4,8 @@ import EPaperTopHeader from "./EPaperTopHeader.tsx";
 import EPaperNavigationBar from "./EPaperNavigationBar.tsx";
 import {E_PAPER_HOTLINE, E_PAPER_MENU} from "../../../config/ePaperHeaderConfig.ts";
 import VideoNavigationBar from "./VideoNavigationBar.tsx";
+import MagazineHeader from "./MagazineHeader.tsx";
+import PodcastHeader from "./PodcastHeader.tsx";
 import {VIDEO_MENU} from "../../features/video/videoNavigationConfig.ts";
 
 interface HeaderProps {
@@ -30,6 +32,14 @@ export default function Header({ variant = "news", searchInput = "", setSearchIn
                 <VideoNavigationBar items={VIDEO_MENU}/>
             </div>
         </>
+    }
+
+    if (variant.startsWith("/longform-detail")) {
+        return <MagazineHeader commentsId="longform-comments"/>;
+    }
+
+    if (variant.startsWith("/podcast-detail")) {
+        return <PodcastHeader detail/>;
     }
 
     return (
