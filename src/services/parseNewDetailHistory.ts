@@ -23,6 +23,5 @@ export default function parseNewsDetailHistory(doc: Document, ): DetailHistory {
                 )
             })
         });
-    console.log(historyItems)
     return {title, historyItems};
 }
