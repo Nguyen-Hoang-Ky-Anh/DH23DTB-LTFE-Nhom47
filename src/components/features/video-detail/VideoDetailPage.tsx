@@ -27,7 +27,7 @@ export default function VideoDetailPage() {
     }, [dispatch, url]);
 
     useEffect(() => {
-        if (news?.layout === "detail") {
+        if (news?.layout && news.layout !== "video") {
             navigate(
                 location.pathname.replace(
                     /^\/video-detail/,

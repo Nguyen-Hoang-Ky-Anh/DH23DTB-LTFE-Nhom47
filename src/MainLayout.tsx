@@ -1,19 +1,13 @@
-import {Outlet, useLocation, useMatch, useNavigate} from "react-router-dom";
-import {useSelector} from "react-redux";
+import {Outlet, useLocation, useNavigate} from "react-router-dom";
 import Header from "./components/layout/header/Header.tsx";
-import MagazineHeader from "./components/layout/header/MagazineHeader.tsx";
 import Footer from "./components/layout/footer/Footer.tsx";
 import {SECTIONS} from "./config/newsSectionConfig.ts";
 import { useState } from "react";
-import type {RootState} from "./store/store.ts";
 
 export default function MainLayout() {
     const [searchInput, setSearchInput] = useState("");
     const navigate = useNavigate();
     const location = useLocation();
-    const articleURL = useMatch("/news-detail/:detail?") ? new URLSearchParams(location.search).get("url") : null;
-    const isLongform = useSelector((state: RootState) => !!(articleURL && state.newsDetail.feeds[articleURL]?.longform));
-  
     const firstSlashIndex = location.pathname.indexOf('/');
     const headerType = location.pathname.substring(firstSlashIndex);
   
@@ -32,7 +26,7 @@ export default function MainLayout() {
     };
 
     return (
-        <div className={`d-flex flex-column min-vh-100${isLongform ? " longform-layout text-start" : ""}`}>
+        <div className="d-flex flex-column min-vh-100">
             {isAnniversaryCategory && (
                 <img
                     className="w-100 h-auto"
@@ -42,14 +36,12 @@ export default function MainLayout() {
                     height={250}
                 />
             )}
-            {isLongform ? <MagazineHeader commentsId="longform-comments"/> : (
-                <Header
-                    variant={headerType}
-                    searchInput={searchInput}
-                    setSearchInput={setSearchInput}
-                    onSearch={handleSearch}
-                />
-            )}
+            <Header
+                variant={headerType}
+                searchInput={searchInput}
+                setSearchInput={setSearchInput}
+                onSearch={handleSearch}
+            />
 
             <main className="flex-grow-1">
                 <Outlet />

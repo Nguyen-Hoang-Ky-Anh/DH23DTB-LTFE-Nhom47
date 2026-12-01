@@ -86,10 +86,7 @@ function parseLongformContent(content: Element, sourceURL: URL, title: string): 
     return blocks;
 }
 
-export function parseLongform(doc: Document): NewsStructure | undefined {
-    const content = doc.querySelector('.container-magazine .detail-content[itemprop="articleBody"]');
-    if (!content) return;
-
+export function parseLongform(doc: Document, content: Element): NewsStructure {
     const meta = (property: string) => doc.querySelector(`meta[property="${property}"]`)?.getAttribute("content") ?? "";
     const siteURL = new URL("https://tuoitre.vn/nld/");
     const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute("href");
@@ -101,6 +98,7 @@ export function parseLongform(doc: Document): NewsStructure | undefined {
     const cover = coverImage ? parsePhoto(coverImage, sourceURL) : undefined;
 
     return {
+        layout: "longform",
         detailTitle: title,
         detailSapo: "",
         detailAuthor: [],

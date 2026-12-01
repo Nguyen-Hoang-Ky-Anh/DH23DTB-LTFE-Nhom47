@@ -5,6 +5,8 @@ import type {
 import {convertToProxyURL} from "./rssService.ts";
 import type {NewsStructure, callOutVariant} from "../config/newsStructure";
 import {newsDetailHref} from "../utils/newsDetailURL.ts";
+import {parseLongform} from "./parseLongform.ts";
+import {parsePodcastDetail} from "./podcastDetailService.ts";
 
 export const TAGS = new Set([
     "p", "h1", "h2", "h3", "h4", "h5", "h6",
@@ -313,6 +315,19 @@ export function parseVideoLayout(doc : Document): NewsStructure {
 }
 
 export function parseNewsDetail(doc: Document): NewsStructure {
+    const podcast = doc.querySelector(".detail__focus:has(h1 [data-role='title'])");
+    const player = podcast?.querySelector("[data-role='audio-autoplay'] audio");
+
+    if (podcast && player) {
+        return parsePodcastDetail(doc, podcast, player);
+    }
+
+    const longform = doc.querySelector('.container-magazine .detail-content[itemprop="articleBody"]');
+    
+    if (longform) {
+        return parseLongform(doc, longform);
+    }
+
     if (doc.querySelector("header.header-video")) {
         return parseVideoLayout(doc);
     }
