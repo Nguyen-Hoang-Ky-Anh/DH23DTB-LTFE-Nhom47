@@ -6,7 +6,7 @@ import { fetchNews } from "../store/slice/newsSlice.ts";
 import type { AppDispatch, RootState } from "../store/store.ts";
 import type { FeedName } from "../services/rssConfig.ts";
 
-import NewsListingPage from "./features/news/NewsListingPage.tsx";
+import NewsListingPage from "./features/news-section/NewsListingPage.tsx";
 
 interface SearchLoaderData {
     title: string;

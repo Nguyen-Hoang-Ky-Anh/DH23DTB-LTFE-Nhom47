@@ -51,7 +51,7 @@ export default function EPaperPackage() {
             <div className="container mb-4 mt-4" style={{color: "var(--theme-text-primary)"}}>
                 <div className="row g-4">
                     <div className="col-12 col-md-6 col-lg-4">
-                        <div className="card h-100 p-3 d-flex flex-column align-items-center gap-4" style={{backgroundColor: "#FFE82133"}}>
+                        <div className="card h-100 p-3 d-flex flex-column align-items-center gap-4" style={{backgroundColor: "var(--theme-active-bg)"}}>
                             <span style={{ color: "white", backgroundColor: "#0060d1", padding: "8px" }}>
                                 Dành cho thẻ mua từ sàn thương mại điện tử
                             </span>
@@ -76,9 +76,9 @@ export default function EPaperPackage() {
 
                                 <h5 style={{fontWeight: "bold", fontFamily: "MarriWeather", margin: "0"}}>{pack.name}</h5>
 
-                                <p style={{color: "#EA1A20", fontWeight: "bold", fontFamily: "Inter", fontSize: "20px"}}>{formatVND(pack.price)}</p>
+                                <p style={{color: "var(--theme-price-text)", fontWeight: "bold", fontFamily: "Inter", fontSize: "20px"}}>{formatVND(pack.price)}</p>
 
-                                <p style={{color: "#999999", fontWeight: "bold", fontFamily: "Inter", fontSize: "12px"}}>Chi phí bỏ ra chỉ: {formatVND(pack.perDay)}/ngày</p>
+                                <p style={{color: "var(--theme-text-secondary)", fontWeight: "bold", fontFamily: "Inter", fontSize: "12px"}}>Chi phí bỏ ra chỉ: {formatVND(pack.perDay)}/ngày</p>
 
                                 <ul className="list-unstyled d-flex flex-column gap-2 mt-3">
                                     {pack.benefits.map((b) => (

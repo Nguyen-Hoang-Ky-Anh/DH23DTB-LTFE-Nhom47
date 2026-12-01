@@ -3,7 +3,7 @@ import {useDispatch, useSelector} from "react-redux";
 import type {AppDispatch, RootState} from "../store/store.ts";
 import {useEffect, useMemo} from "react";
 import {fetchNews} from "../store/slice/newsSlice.ts";
-import NewsListingPage from "./features/news/NewsListingPage.tsx";
+import NewsListingPage from "./features/news-section/NewsListingPage.tsx";
 import {RSS_CATEGORIES} from "../services/rssConfig.ts";
 import PodcastHeader from "./layout/header/PodcastHeader.tsx";
 

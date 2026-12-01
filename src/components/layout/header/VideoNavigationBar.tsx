@@ -7,7 +7,7 @@ interface VideoNavigationBarProps {
 
 export default function VideoNavigationBar({items}: VideoNavigationBarProps) {
     return (
-        <div className={'shadow p-2 mb-4'} style={{background: "white"}}>
+        <div className={'shadow p-2 mb-4'} style={{background: "var(--theme-video-header-bg)"}}>
             <div className="container ">
                 <div className={'row'}>
                     <div className={'col px-0 mx-0'}>
@@ -46,7 +46,7 @@ export default function VideoNavigationBar({items}: VideoNavigationBarProps) {
                                                     fontSize: "12px",
                                                     fontFamily: "Inter, sans-serif",
                                                     fontWeight: 700,
-                                                    backgroundColor: isActive ? "#0a3d7d" : "transparent",
+                                                    color: isActive ? "var(--theme-video-header-text-active)" : "var(--theme-video-header-text)",
                                                 }}
                                             >
                                                 {item.label}

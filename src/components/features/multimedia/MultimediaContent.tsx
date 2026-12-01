@@ -45,7 +45,7 @@ export function MultimediaContent() {
     );
 
     return (
-        <div className="row g-4 text-white pb-5">
+        <div className="multimedia-section row g-4 text-white pb-5">
             <div className="col-12 col-lg-4">
                 <Card
                     image={featuredCard.article.image}

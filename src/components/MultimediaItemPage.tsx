@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {useLoaderData} from "react-router-dom";
 import fetchRSS, {type NewsItem} from "../services/rssService.ts";
-import NewsListingPage from "./features/news/NewsListingPage.tsx";
+import NewsListingPage from "./features/news-section/NewsListingPage.tsx";
 
 export default function MultimediaItemPage() {
     const {title, feed} = useLoaderData<{title: string; feed: string}>();

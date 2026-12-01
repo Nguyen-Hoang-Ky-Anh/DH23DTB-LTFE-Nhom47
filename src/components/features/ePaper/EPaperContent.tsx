@@ -66,7 +66,7 @@ export default function EPaperContent() {
                                     />
                                     <div className="epaper-card-overlay">
                                         <div className="epaper-card-actions">
-                                            <Link to={"/e-paper/pack"} className="btn btn-light">
+                                            <Link to={"/e-paper/pack"} className="btn btn-light read-now-btn">
                                                 Đọc báo ngay
                                             </Link>
                                             <Link to={"/e-paper/pay"} className="btn btn-primary">

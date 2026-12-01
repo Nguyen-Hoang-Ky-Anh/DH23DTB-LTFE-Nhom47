@@ -1,4 +1,4 @@
-import NewsSection from "../news/NewsSection.tsx";
+import NewsSection from "../news-section/NewsSection.tsx";
 
 export default function BottomNews() {
     return (
