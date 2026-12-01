@@ -12,7 +12,7 @@ import type {ExchangeRate} from "../../../services/currencyRateService.ts";
 import type {GoldPrice} from "../../../services/sjcService.ts";
 import type {VietLott} from "../../../services/lotteryService.ts";
 import HomeVietLott from "./HomeVietLott.tsx";
-import NewsSection from "../news/NewsSection.tsx";
+import NewsSection from "../news-section/NewsSection.tsx";
 import type {match} from "../../../services/soccerCompetitionService.ts";
 
 export interface HomeSubContentProbs {
@@ -440,7 +440,7 @@ export default function HomeSubContent({
                                      }}>
                                     <Link to={batDongSanKinhte?.href ?? "/"} title={"Bất động sản"}>
                                         <i className="fa-regular fa-building" style={{
-                                            color: "#0d6efd"
+                                            color: "var(--theme-link)"
                                         }}></i>
                                     </Link>
                                     <Link to={batDongSanKinhte?.href ?? "/"} title={"Bất động sản"}>
@@ -484,7 +484,7 @@ export default function HomeSubContent({
                                      }}>
                                     <Link to={oToKinhTe?.href ?? "/"} title={"Ô tô"}>
                                         <i className="fa-solid fa-car" style={{
-                                            color: "#0d6efd"
+                                            color: "var(--theme-link)"
                                         }}></i>
                                     </Link>
                                     <Link to={oToKinhTe?.href ?? "/"} title={"Ô tô"}>

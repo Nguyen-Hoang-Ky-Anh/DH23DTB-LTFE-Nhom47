@@ -27,6 +27,34 @@
 
   /*Category Page*/
   --theme-surface: #f8f8f8;
+
+  /*Multimedia*/
+  --theme-text-white: #fff ;
+  --theme-link-multimedia: #FFD166;
+
+  /*News Detail*/
+  --theme-social-bottom-bg: #fafafa;
+
+  /*EPaper*/
+  --theme-text-black: #292929;
+  --theme-active-bg: #FFE82133;
+  --theme-active-button-bg: #EAF4FF;
+  --theme-active-button-text: #292929;
+  --theme-active-button-border: #0D6EFD;
+
+  --theme-hover-button-bg: #F2F7FF;
+  --theme-hover-button-text: #174A82;
+  --theme-hover-button-border: #A8CCFF;
+
+  --theme-price-text: #EA1A20;
+
+  /*Video*/
+  --theme-video-header-bg: #fff;
+  --theme-video-header-text: #292929;
+  --theme-video-header-text-active: #147fff;
+
+  --theme-next-video-section-background: #f5f6f8;
+  --theme-see-more-btn-bg: rgb(204 204 204 / 0.5);
 }
 
 :root[data-theme="dark"] {
@@ -40,6 +68,34 @@
 
   /*Category Page*/
   --theme-surface: #20222b;
+
+  /*Multimedia*/
+  --theme-text-white: #fff ;
+  --theme-link-multimedia: #FFD166;
+
+  /*News Detail*/
+  --theme-social-bottom-bg: rgb(250 250 250 / 0.1);
+
+  /*EPaper*/
+  --theme-text-black: #292929;
+  --theme-active-bg: #FFE82126;
+  --theme-active-button-bg: #263F5C;
+  --theme-active-button-text: #FFFFFF;
+  --theme-active-button-border: #85BFFF;
+
+  --theme-hover-button-bg: #30445E;
+  --theme-hover-button-text: #FFFFFF;
+  --theme-hover-button-border: #85BFFF;
+
+  --theme-price-text: #EA1A20;
+
+  /*Video*/
+  --theme-video-header-bg: #3b3e49;
+  --theme-video-header-text: #ffffff;
+  --theme-video-header-text-active: #147fff;
+
+  --theme-next-video-section-background: #292929;
+  --theme-see-more-btn-bg: rgb(250 250 250 / 0.05);
 }
 
 #root {
@@ -61,8 +117,11 @@ body {
 
 h1,
 h2,
-h3 {
-  font-family: var(--sans);
+h3,
+h4,
+h5,
+h6 {
+  font-family: MerriWeather, serif;
   font-weight: 500;
   color: var(--theme-text-primary);
 }

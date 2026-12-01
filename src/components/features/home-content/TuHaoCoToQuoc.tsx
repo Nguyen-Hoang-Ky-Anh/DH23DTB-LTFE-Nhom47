@@ -43,7 +43,7 @@ export default function TuHaoCoToQuoc({href, news}: TuHaoCoToQuocProps) {
                                 {news[0].title}
                             </Link>
 
-                            <p className={'truncate-description mt-2'} style={{color:"#727272"}} >
+                            <p className={'truncate-description mt-2'} style={{color:"var(--theme-text-secondary)"}} >
                                 {news[0].description}
                             </p>
                         </div>
@@ -53,7 +53,7 @@ export default function TuHaoCoToQuoc({href, news}: TuHaoCoToQuocProps) {
                         <Link to={newsDetailHref(news[1].link)} title={news[1].title} className={'main-title'}>
                             {news[1].title}
                         </Link>
-                        <p className={'truncate-description mt-2'} style={{color:"#727272"}} >
+                        <p className={'truncate-description mt-2'} style={{color:"var(--theme-text-secondary)"}} >
                             {news[1].description}
                         </p>
                     </div>

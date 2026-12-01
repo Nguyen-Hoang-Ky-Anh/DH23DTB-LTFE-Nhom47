@@ -1,4 +1,4 @@
-import NewsListingPage from "./features/news/NewsListingPage.tsx";
+import NewsListingPage from "./features/news-section/NewsListingPage.tsx";
 import {useEffect, useState} from "react";
 import type {TagStructure} from "../config/tagStructure.ts";
 import fetchTagDetails from "../services/fetchTagDetail.ts";
