@@ -1,8 +1,9 @@
-import ChatMessageList, {type Message} from "./ChatbotMessageList.tsx";
+import ChatMessageList, {type ChatbotCard, type Message} from "./ChatbotMessageList.tsx";
 import {useState} from "react";
 import ChatbotInput from "./ChatbotInput.tsx";
 import ChatbotHeader from "./ChatbotHeader.tsx";
 import { Client } from "@gradio/client";
+import {convertToProxyURL} from "../../../services/rssService.ts";
 
 const USER_AVATAR =
     "https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-chat/ava2-bg.webp";
@@ -11,6 +12,14 @@ const BOT_AVATAR =
     "https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-chat/ava1-bg.webp";
 
 const client = await Client.connect("LeDaiNhan3009/LTFE_ChatBot_space");
+interface ChatbotSearchResult {
+    title: string;
+    description: string;
+    category: string;
+    link: string;
+    pubDate: string;
+    similarity: number;
+}
 
 interface ChatbotLayoutProps {
     isOpen: boolean;
@@ -46,15 +55,29 @@ export default function ChatbotLayout({
         setIsLoading(true);
         try {
             const result = await client.predict("/search", {
-                query: "Giá vàng hôm nay",
+                query: content,
                 history_json: "[]",
                 top_k: 5,
                 threshold: 0.5,
             });
+
+            const [response] = result.data as [{results: ChatbotSearchResult[]}];
+            const cards: ChatbotCard[] = response.results.flatMap(({ title, description, link }) => {
+                const url = URL.parse(link);
+                if (!url) return [];
+                return [{
+                    title,
+                    description: description,
+                    image: "/news-placeholder.svg",
+                    link: convertToProxyURL(url),
+                }];
+            });
+
             const botMessage: Message = {
                 id: messageId + 1,
-                content: JSON.stringify(result.data),
-                type: "text",
+                type: cards.length ? "card" : "text",
+                cards,
+                content: cards.length ? undefined : "Không tìm thấy bài viết phù hợp.",
                 isOwn: false,
                 avatar: BOT_AVATAR
             };
