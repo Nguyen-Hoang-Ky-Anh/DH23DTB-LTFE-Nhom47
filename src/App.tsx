@@ -3,7 +3,6 @@ import {useLayoutEffect} from "react";
 import {useSelector} from "react-redux";
 import type {RootState} from "./store/store.ts";
 import {THEME_STORAGE_KEY} from "./store/slice/themeSlice.ts";
-import UpToTopBtn from "./components/ui/UpToTopBtn.tsx";
 import {RouterProvider} from "react-router-dom";
 import {router} from "./route/Route.tsx";
 
@@ -19,7 +18,6 @@ function App() {
   return (
       <>
           <RouterProvider router={router}/>
-          <UpToTopBtn/>
       </>
   )
 }
