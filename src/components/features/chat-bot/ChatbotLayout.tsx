@@ -2,7 +2,6 @@ import ChatMessageList, {type ChatbotCard, type Message} from "./ChatbotMessageL
 import {useState} from "react";
 import ChatbotInput from "./ChatbotInput.tsx";
 import ChatbotHeader from "./ChatbotHeader.tsx";
-import { Client } from "@gradio/client";
 import {convertToProxyURL} from "../../../services/rssService.ts";
 import {fetchNewsImage} from "../../../services/fetchNewsImage.ts";
 
@@ -12,7 +11,8 @@ const USER_AVATAR =
 const BOT_AVATAR =
     "https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-chat/ava1-bg.webp";
 
-const client = await Client.connect("LeDaiNhan3009/LTFE_ChatBot_space");
+const CHATBOT_API_URL = import.meta.env.VITE_CHATBOT_API_URL;
+
 interface ChatbotSearchResult {
     title: string;
     description: string;
@@ -20,6 +20,12 @@ interface ChatbotSearchResult {
     link: string;
     pubDate: string;
     similarity: number;
+}
+
+interface ChatbotSearchResponse {
+    results: ChatbotSearchResult[];
+    answer: string | null;
+    needs_search: boolean;
 }
 
 interface ChatbotLayoutProps {
@@ -64,43 +70,89 @@ export default function ChatbotLayout({
             isOwn: true,
             avatar: USER_AVATAR
         };
+
+        const history = messages
+            .filter(message => typeof message.content === "string" && message.content.trim())
+            .slice(-8)
+            .map(message => ({
+                role: message.isOwn ? "user" : "assistant",
+                content: message.content!
+            }));
+
         setMessages(prev => [...prev, userMessage]);
         setIsLoading(true);
         try {
-            const result = await client.predict("/search", {
-                query: content,
-                history_json: "[]",
-                top_k: 5,
-                threshold: 0.5,
+            const result = await fetch(`${CHATBOT_API_URL}/search`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    query: content,
+                    history,
+                    top_k: 5,
+                    threshold: 0.5
+                })
             });
 
-            const [response] = result.data as [{results: ChatbotSearchResult[]}];
-            const articles = response.results.flatMap(({title, description, link}) => {
-                const url = URL.parse(link);
-                if (!url) return [];
+            if (!result.ok) {
+                throw new Error(`Chatbot API returned ${result.status}`);
+            }
 
-                const card: ChatbotCard = {
-                    title,
-                    description,
-                    image: "/news-placeholder.svg",
-                    link: convertToProxyURL(url),
+            const data: ChatbotSearchResponse = await result.json();
+            if (data.answer) {
+                const answerMessage: Message = {
+                    id: messageId + 1,
+                    content: data.answer,
+                    type: "text",
+                    isOwn: false,
+                    avatar: BOT_AVATAR
                 };
-                return [{url, card}];
+                setMessages(prev => [...prev, answerMessage]);
+            }
+
+            if (!data.needs_search) {
+                return;
+            }
+
+            const articles = data.results.flatMap(({title, description, link}) => {
+                try {
+                    const url = new URL(link);
+                    const card: ChatbotCard = {
+                        title,
+                        description,
+                        image: "/news-placeholder.svg",
+                        link: convertToProxyURL(url),
+                    };
+                    return [{url, card}];
+                } catch {
+                    return [];
+                }
             });
             const cards = articles.map(({card}) => card);
 
-            const botMessage: Message = {
-                id: messageId + 1,
-                type: cards.length ? "card" : "text",
-                cards,
-                content: cards.length ? undefined : "Không tìm thấy bài viết phù hợp.",
-                isOwn: false,
-                avatar: BOT_AVATAR
-            };
-            setMessages(prev => [...prev, botMessage]);
+            if (cards.length > 0) {
+                const botMessage: Message = {
+                    id: messageId + 2,
+                    type: "card",
+                    cards,
+                    isOwn: false,
+                    avatar: BOT_AVATAR
+                };
+                setMessages(prev => [...prev, botMessage]);
 
-            for (const {url, card} of articles) {
-                loadCardImage(botMessage.id, url, card);
+                for (const {url, card} of articles) {
+                    loadCardImage(botMessage.id, url, card);
+                }
+            } else if (!data.answer) {
+                const noResultMessage: Message = {
+                    id: messageId + 2,
+                    content: "Không tìm thấy bài viết phù hợp.",
+                    type: "text",
+                    isOwn: false,
+                    avatar: BOT_AVATAR
+                };
+                setMessages(prev => [...prev, noResultMessage]);
             }
         } catch (error) {
             console.error("Chatbot API error:", error);
