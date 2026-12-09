@@ -40,20 +40,22 @@ export default function PodcastHeader({detail = false}: {detail?: boolean}) {
                         : <img src="/mega-story/tuoi-tre.webp" alt="Tuổi trẻ" width={193} height={60}/>}
                 </Link>
 
-                <nav className="podcast-header-menu">
-                    {menu.map(({slug, icon}) => {
-                        const link = podcastLinks.find(item => item.href === `${SECTIONS.podcast.href}/${slug}`);
-                        if (!link) return null;
+                {!showSearch && (
+                    <nav className="podcast-header-menu">
+                        {menu.map(({slug, icon}) => {
+                            const link = podcastLinks.find(item => item.href === `${SECTIONS.podcast.href}/${slug}`);
+                            if (!link) return null;
 
-                        return (
-                            <NavLink key={link.href} to={link.href}
-                                     className={({isActive}) => isActive || slug === activeSlug ? "active" : undefined}>
-                                <i className={`fa-solid ${icon}`} />
-                                {link.label}
-                            </NavLink>
-                        );
-                    })}
-                </nav>
+                            return (
+                                <NavLink key={link.href} to={link.href}
+                                         className={({isActive}) => isActive || slug === activeSlug ? "active" : undefined}>
+                                    <i className={`fa-solid ${icon}`} />
+                                    {link.label}
+                                </NavLink>
+                            );
+                        })}
+                    </nav>
+                )}
 
                 {showSearch ? (
                     <form className="podcast-header-search search-bar d-inline-flex gap-1 align-items-center p-2"
