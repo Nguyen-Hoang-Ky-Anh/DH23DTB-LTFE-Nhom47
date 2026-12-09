@@ -4,6 +4,7 @@ import ChatbotInput from "./ChatbotInput.tsx";
 import ChatbotHeader from "./ChatbotHeader.tsx";
 import { Client } from "@gradio/client";
 import {convertToProxyURL} from "../../../services/rssService.ts";
+import {fetchNewsImage} from "../../../services/fetchNewsImage.ts";
 
 const USER_AVATAR =
     "https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-chat/ava2-bg.webp";
@@ -41,6 +42,18 @@ export default function ChatbotLayout({
 
     const [isLoading, setIsLoading] = useState(false);
 
+    async function loadCardImage(replyId: number, url: URL, card: ChatbotCard) {
+        const image = await fetchNewsImage(url);
+        if (!image) return;
+
+        setMessages(prev => prev.map(message => {
+            if (message.id !== replyId || !message.cards) return message;
+
+            const cards = message.cards.map(item => item === card ? {...item, image} : item);
+            return {...message, cards};
+        }));
+    }
+
     const handleSendMessage = async (content: string) => {
         if (!content.trim() || isLoading) return;
         const messageId = Date.now();
@@ -62,16 +75,19 @@ export default function ChatbotLayout({
             });
 
             const [response] = result.data as [{results: ChatbotSearchResult[]}];
-            const cards: ChatbotCard[] = response.results.flatMap(({ title, description, link }) => {
+            const articles = response.results.flatMap(({title, description, link}) => {
                 const url = URL.parse(link);
                 if (!url) return [];
-                return [{
+
+                const card: ChatbotCard = {
                     title,
-                    description: description,
+                    description,
                     image: "/news-placeholder.svg",
                     link: convertToProxyURL(url),
-                }];
+                };
+                return [{url, card}];
             });
+            const cards = articles.map(({card}) => card);
 
             const botMessage: Message = {
                 id: messageId + 1,
@@ -82,6 +98,10 @@ export default function ChatbotLayout({
                 avatar: BOT_AVATAR
             };
             setMessages(prev => [...prev, botMessage]);
+
+            for (const {url, card} of articles) {
+                loadCardImage(botMessage.id, url, card);
+            }
         } catch (error) {
             console.error("Chatbot API error:", error);
             const errorMessage: Message = {
