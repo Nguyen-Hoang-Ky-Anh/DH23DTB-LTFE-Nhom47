@@ -3385,6 +3385,29 @@ summary.rss-row:hover .rss-toggle {
     line-height: 22px;
 }
 
+[data-theme="dark"] .detail-history {
+    background-color: var(--theme-surface);
+    border-color: var(--theme-border);
+    color: var(--theme-text-primary);
+}
+
+[data-theme="dark"] .detail-history-item::before {
+    border-color: var(--theme-link);
+}
+
+[data-theme="dark"] .detail-history-time {
+    background-color: var(--theme-highlight-bg);
+    color: var(--theme-link);
+}
+
+[data-theme="dark"] .detail-history-link {
+    color: var(--theme-text-primary);
+}
+
+[data-theme="dark"] .detail-history-link:hover {
+    color: var(--theme-link);
+}
+
 .news-listing-date-heading {
     display: flex;
     justify-content: space-between;
