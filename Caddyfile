@@ -1,0 +1,51 @@
+(proxy_headers) {
+	header_up Host {upstream_hostport}
+	header_up -Cookie
+	header_up -Authorization
+	header_down -Set-Cookie
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode gzip
+
+	handle /nld/* {
+		reverse_proxy https://tuoitre.vn {
+			import proxy_headers
+		}
+	}
+
+	handle_path /news-detail-proxy/* {
+		reverse_proxy https://tuoitre.vn {
+			import proxy_headers
+		}
+	}
+
+	handle /vcb-api/* {
+		reverse_proxy https://portal.vietcombank.com.vn {
+			import proxy_headers
+		}
+	}
+
+	handle_path /api/competitions/* {
+		rewrite * /v4{path}
+		reverse_proxy https://api.football-data.org {
+			import proxy_headers
+		}
+	}
+
+	handle_path /api/world-cup/* {
+		reverse_proxy https://eth.cnnd.vn {
+			import proxy_headers
+		}
+	}
+
+	handle /assets/* {
+		file_server
+	}
+
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}
