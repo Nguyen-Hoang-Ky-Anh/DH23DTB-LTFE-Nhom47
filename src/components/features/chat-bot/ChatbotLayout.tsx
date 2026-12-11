@@ -91,7 +91,7 @@ export default function ChatbotLayout({
                     query: content,
                     history,
                     top_k: 5,
-                    threshold: 0.5
+                    threshold: 0.3
                 })
             });
 
@@ -144,15 +144,6 @@ export default function ChatbotLayout({
                 for (const {url, card} of articles) {
                     loadCardImage(botMessage.id, url, card);
                 }
-            } else if (!data.answer) {
-                const noResultMessage: Message = {
-                    id: messageId + 2,
-                    content: "Không tìm thấy bài viết phù hợp.",
-                    type: "text",
-                    isOwn: false,
-                    avatar: BOT_AVATAR
-                };
-                setMessages(prev => [...prev, noResultMessage]);
             }
         } catch (error) {
             console.error("Chatbot API error:", error);

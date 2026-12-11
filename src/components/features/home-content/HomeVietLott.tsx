@@ -10,11 +10,11 @@ export default function HomeVietLott({powerData, megaData}: HomeVietLottProps) {
     const powerDate = powerData.date;
     const powerNumbers: string[] = powerData.data.numbers;
     const powerJackpot1 = powerData.data.jackpot.replaceAll(',', '.').replace('đ', ' VND');
-    const powerJackpot2 = powerData.data.jackpot2;
+    const powerJackpot2 = powerData.data.jackpot2?.replaceAll(',', '.').replace('đ', ' VND');
 
     const megaDate = megaData.date;
     const megaNumbers: string[] = megaData.data.numbers;
-    const megaJackpot = powerData.data.jackpot;
+    const megaJackpot = megaData.data.jackpot.replaceAll(',', '.').replace('đ', ' VND');
 
     return (
         <div className={'row'}>

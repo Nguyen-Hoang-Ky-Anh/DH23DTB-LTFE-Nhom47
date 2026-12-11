@@ -106,8 +106,8 @@ export default function HomeContent() {
         dispatch(fetchExchangeRate('USD'));
         dispatch(fetchGoldPrice('SJL1L10'));
 
-        dispatch(fetchVietLott('mega'));
         dispatch(fetchVietLott('power'));
+        dispatch(fetchVietLott('mega'));
 
         dispatch(fetchNearestSoccerMatches("PL"));
     }, [dispatch]);
